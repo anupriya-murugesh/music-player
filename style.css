@@ -1,0 +1,166 @@
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+
+body{
+    background:linear-gradient(to bottom,#e0f0ff,#f2f2f7);
+    display:flex;flex-direction:column;align-items:center;
+    padding:20px;min-height:100vh
+}
+
+.player-name{
+    font-size:2rem;font-weight:bold;margin-bottom:20px;color:#333
+}
+
+.current-song{
+    background:#fff;border-radius:20px;padding:20px;
+    width:350px;max-width:90%;
+    display:flex;flex-direction:column;align-items:center;
+    box-shadow:0 10px 25px rgba(0,0,0,0.1);
+    margin-bottom:30px
+}
+
+.album-image{
+    width:200px;height:200px;border-radius:50%;
+    overflow:hidden;margin-bottom:20px;
+    border:5px solid #2575fc
+}
+
+.album-image img{width:100%;height:100%;object-fit:cover}
+
+.song-details{text-align:center;margin-bottom:10px}
+
+.song-details h2{
+    font-size:1.4rem;font-weight:bold;margin-bottom:5px
+}
+
+.song-details p{font-size:1rem;font-weight:500;color:#555}
+
+.progress-container{
+    width:80%;height:5px;background:#eee;
+    border-radius:5px;margin:10px 0 20px;
+    overflow:hidden
+}
+
+.progress{
+    width:40%;height:100%;
+    background:#2575fc;border-radius:5px;
+    transition:width 0.3s ease
+}
+
+.time-progress{
+    display:flex;align-items:center;
+    gap:10px;width:100%
+}
+
+.time{
+    font-size:0.8rem;color:#555;
+    min-width:35px;text-align:center
+}
+
+.controls{
+    display:flex;justify-content:space-around;
+    align-items:center;width:60%;margin-top:10px
+}
+
+.controls button{
+    background:#2575fc;border:none;color:#fff;
+    font-size:1.5rem;padding:10px 15px;
+    border-radius:50%;cursor:pointer;
+    transition:transform 0.2s
+}
+
+.controls button:hover{transform:scale(1.2)}
+
+.pause-toggle{
+    position:relative;display:inline-block;
+    width:45px;height:45px;cursor:pointer
+}
+
+.pause-toggle input{display:none}
+
+.pause-toggle span{
+    position:absolute;top:50%;left:50%;
+    transform:translate(-50%,-50%);
+    font-size:1.5rem;color:#fff;
+    background:#2575fc;border-radius:50%;
+    width:45px;height:45px;
+    display:flex;align-items:center;
+    justify-content:center;
+    transition:opacity 0.2s
+}
+
+.pause-toggle input:checked~.pause{opacity:0}
+.pause-toggle input:checked~.play{opacity:1}
+.pause-toggle .play{opacity:0}
+
+.suggested-songs{width:350px;max-width:90%}
+
+.suggested-songs h3{margin-bottom:10px;color:#333}
+
+.suggested-list{
+    display:flex;overflow-x:auto;
+    gap:15px
+}
+
+.suggested-item{
+    min-width:100px;background:#fff;
+    border-radius:15px;padding:10px;
+    text-align:center;
+    box-shadow:0 5px 15px rgba(0,0,0,0.05);
+    flex-shrink:0
+}
+
+.suggested-item img{
+    width:80px;height:80px;
+    border-radius:50%;margin-bottom:5px
+}
+
+.suggested-item p{font-size:0.9rem;font-weight:500}
+
+.suggested-list::-webkit-scrollbar{height:6px}
+.suggested-list::-webkit-scrollbar-thumb{
+    background:#2575fc;border-radius:3px
+}
+
+.your-playlist{
+    width:350px;max-width:90%;
+    margin-top:30px
+}
+
+.your-playlist h3{margin-bottom:10px;color:#333}
+
+.playlist-list{
+    display:flex;flex-direction:column;
+    gap:10px
+}
+
+.playlist-item{
+    display:flex;align-items:center;
+    background:#fff;border-radius:15px;
+    padding:10px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.05)
+}
+
+.playlist-item img{
+    width:50px;height:50px;
+    border-radius:50%;
+    margin-right:15px;
+    object-fit:cover
+}
+
+.playlist-details .song-title{
+    font-weight:bold;font-size:0.95rem;
+    margin-bottom:3px
+}
+
+.playlist-details .artist-name{
+    font-size:0.85rem;color:#555
+}
+
+@media(max-width:400px){
+    .album-image{width:150px;height:150px}
+    .controls{width:80%}
+    .suggested-item img{width:60px;height:60px}
+    .playlist-item img{width:40px;height:40px}
+    .playlist-details .song-title{font-size:0.85rem}
+    .playlist-details .artist-name{font-size:0.75rem}
+}
